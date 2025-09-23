@@ -7,7 +7,7 @@ import dayjs from "@/lib/dayjs";
 import { Cannabis, Clock, ImageIcon, ShoppingCart, Tag } from "lucide-react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { ScrollArea } from "@/components/ui/scroll-area"
 
 interface ProductsDetailModal {
   open: boolean;
@@ -111,9 +111,7 @@ const ProductsDetailModal = ({
                           : "text-red-500 border-red-500"
                       )}
                     >
-                      {product.cod
-                        ? "มีบริการเก็บปลายทาง"
-                        : "ไม่มีบริการเก็บปลายทาง"}
+                      {product.cod ? "มีเก็บปลายทาง" : "ไม่มีเก็บปลายทาง"}
                     </Badge>
                   </div>
 

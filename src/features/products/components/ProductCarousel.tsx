@@ -15,20 +15,21 @@ export default function ProductCarousel({ images }: Props) {
   return (
     <Swiper
       modules={[Pagination, Autoplay]}
-      spaceBetween={16} // ✅ กำหนดระยะห่างระหว่างรูป
+      spaceBetween={16}
       pagination={{ clickable: true }}
       autoplay={{
         delay: 3000,
         disableOnInteraction: false,
       }}
       loop={true}
+      speed={800}
       className="w-full px-2"
       breakpoints={{
         0: {
-          slidesPerView: 3, // ✅ มือถือ 3 คอลัมน์
+          slidesPerView: 3,
         },
         1024: {
-          slidesPerView: 5, // ✅ Desktop 5 คอลัมน์
+          slidesPerView: 5,
         },
       }}
     >

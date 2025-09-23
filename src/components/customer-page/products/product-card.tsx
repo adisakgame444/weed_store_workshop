@@ -42,8 +42,12 @@ const ProductCard = ({ product }: ProductCardProps) => {
   return (
     <Card className="m-0 p-0 group overflow-hidden transition-all duration-300 hover:border-primary/50 hover:shadow-md h-full">
       <div className="relative pt-[100%] overflow-hidden bg-muted-foreground">
+
         {discount > 0 && (
-          <Badge className="absolute top-2 left-2 z-10 px-2 py-1">
+          <Badge
+            className="absolute top-2 left-2 z-10 px-2 py-1 
+               bg-red-600 text-white text-xs font-semibold rounded-full shadow-md"
+          >
             -{Math.round(discount)}%
           </Badge>
         )}
@@ -67,7 +71,12 @@ const ProductCard = ({ product }: ProductCardProps) => {
       </div>
 
       <div className="flex justify-between items-center px-2">
-        <span className="inline-block bg-green-100 text-green-800 text-xs md:text-sm lg:text-base font-medium px-2 py-1 rounded-sm">
+
+        <span
+          className="inline-block bg-white text-black text-[10px] md:text-xs lg:text-sm font-medium 
+             px-2 py-0.5 rounded-full border border-green-500 
+             shadow-sm hover:border-green-600 hover:shadow-md transition"
+        >
           {typeof product.category === "string"
             ? product.category
             : product.category?.name || "ไม่มีหมวดหมู่"}

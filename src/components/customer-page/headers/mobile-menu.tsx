@@ -118,17 +118,19 @@ const MobileMenu = async ({ user }: MobileMenuProps) => {
                     {user &&
                       orders.filter((o) => o.paymentImage).length > 0 && (
                         <div className="mt-2 px-5 text-sm text-muted-foreground">
-                          <span className="font-medium">Tracking:</span>
                           {orders.some((o) => o.trackingNumber) && (
-                            <ul className="list-disc list-inside">
-                              {orders
-                                .filter(
-                                  (o) => o.paymentImage && o.trackingNumber
-                                )
-                                .map((o, i) => (
-                                  <li key={i}>• {o.trackingNumber}</li>
-                                ))}
-                            </ul>
+                            <>
+                              <span className="font-medium">Tracking:</span>
+                              <ul className="list-disc list-inside">
+                                {orders
+                                  .filter(
+                                    (o) => o.paymentImage && o.trackingNumber
+                                  )
+                                  .map((o, i) => (
+                                    <li key={i}>• {o.trackingNumber}</li>
+                                  ))}
+                              </ul>
+                            </>
                           )}
                         </div>
                       )}

@@ -43,6 +43,7 @@ export const getUserCart = async (userId: string | null) => {
               include: {
                 images: true,
                 category: true,
+                weights: true,
               },
             },
           },
@@ -324,4 +325,3 @@ export const clearCart = async () => {
     };
   }
 };
-

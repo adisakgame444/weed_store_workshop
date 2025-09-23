@@ -87,10 +87,19 @@ model Product {
   updatedAt   DateTime      @updatedAt
 
   categoryId String
-  category   Category       @relation(fields: [categoryId], references: [id])
+  category   Category        @relation(fields: [categoryId], references: [id])
   images     ProductImage[]
   cartItems  CartItem[]
   orderItems OrderItem[]
+  weights    ProductWeight[]
+}
+
+model ProductWeight {
+  id        String  @id @default(cuid())
+  weight    Float
+  price     Float
+  product   Product @relation(fields: [productId], references: [id])
+  productId String
 }
 
 model ProductImage {

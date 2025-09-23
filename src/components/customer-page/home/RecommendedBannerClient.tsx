@@ -29,7 +29,7 @@ function AutoplayPlugin(slider: KeenSliderInstance) {
     if (mouseOver) return;
     timeout = setTimeout(() => {
       slider.next();
-    }, 3000); // เลื่อนทุก 3 วิ
+    }, 5000); // เลื่อนทุก 3 วิ
   }
 
   slider.on("created", () => {
@@ -67,6 +67,9 @@ export default function RecommendedBannerClient({ banners }: Props) {
       mode: "free-snap",
       renderMode: "precision",
       drag: true,
+      defaultAnimation: {
+        duration: 1000, // ความเร็วเลื่อน slide (ms)
+      },
     },
     [AutoplayPlugin]
   );
@@ -79,7 +82,7 @@ export default function RecommendedBannerClient({ banners }: Props) {
     // className="bg-black"
     <div>
       <div className="px-4 lg:px-30 mb-5">
-        <div className="flex items-center mt-2">
+        <div className="flex items-center mt-4 mb-4 md:mb-10 md:mt-10">
           {/* เส้นซ้าย (สีเขียว) */}
           <div className="h-[2px] flex-1 bg-green-500"></div>
 

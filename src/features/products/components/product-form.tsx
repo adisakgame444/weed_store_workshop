@@ -39,10 +39,10 @@ interface ProductFormProps {
 const ProductForm = ({ categories, product }: ProductFormProps) => {
   // Price State
   const [basePrice, setBasePrice] = useState(
-    product ? product.basePrice.toString() : "",
+    product ? product.basePrice.toString() : ""
   );
   const [salePrice, setSalePrice] = useState(
-    product ? product.price.toString() : "",
+    product ? product.price.toString() : ""
   );
 
   // Image State
@@ -52,7 +52,7 @@ const ProductForm = ({ categories, product }: ProductFormProps) => {
 
   const { errors, formAction, isPending, clearErrors } = useForm(
     productAction,
-    "/admin/products",
+    "/admin/products"
   );
 
   const calculateDiscount = () => {
@@ -70,7 +70,7 @@ const ProductForm = ({ categories, product }: ProductFormProps) => {
   const handleImageChange = (
     images: File[],
     mainIndex: number,
-    deletedIds: string[] = [],
+    deletedIds: string[] = []
   ) => {
     setProductImages(images);
     setMainImageIndex(mainIndex);
@@ -92,6 +92,21 @@ const ProductForm = ({ categories, product }: ProductFormProps) => {
     if (deletedImageIds.length > 0) {
       formData.append("deleted-image-ids", JSON.stringify(deletedImageIds));
     }
+
+    // ✅ collect 5 weight & price fields
+    const weights: { weight: number; price: number }[] = [];
+    Array.from({ length: 5 }).forEach((_, index) => {
+      const w = formData.get(`weight-${index}`);
+      const p = formData.get(`price-per-weight-${index}`);
+      if (w && p) {
+        weights.push({
+          weight: parseFloat(w.toString()),
+          price: parseFloat(p.toString()),
+        });
+      }
+    });
+
+    formData.append("weights", JSON.stringify(weights));
 
     return formAction(formData);
   };
@@ -261,6 +276,43 @@ const ProductForm = ({ categories, product }: ProductFormProps) => {
               />
               {/* Error Message */}
               {errors.stock && <ErrorMessage error={errors.stock[0]} />}
+            </div>
+          </div>
+
+          {/* Weight & Price Per Weight Section */}
+          <div className="flex flex-col gap-4">
+            <h3 className="font-medium">Weight & Price Per Weight</h3>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {Array.from({ length: 5 }).map((_, index) => (
+                <div key={index} className="grid grid-cols-2 gap-4 col-span-2">
+                  {/* Weight */}
+                  <div className="flex flex-col gap-2">
+                    <InputForm
+                      label={`Weight ${index + 1}`}
+                      id={`weight-${index}`}
+                      name={`weight-${index}`}
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      placeholder="Enter weight"
+                    />
+                  </div>
+
+                  {/* Price Per Weight */}
+                  <div className="flex flex-col gap-2">
+                    <InputForm
+                      label={`Price/Weight ${index + 1}`}
+                      id={`price-per-weight-${index}`}
+                      name={`price-per-weight-${index}`}
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      placeholder="0.00"
+                    />
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </CardContent>

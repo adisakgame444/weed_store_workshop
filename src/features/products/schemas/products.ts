@@ -33,4 +33,5 @@ export const productSchema = z.object({
   stock: z.coerce.number().positive({ message: ERROR_MESSAGE.stock }),
 
   cod: z.boolean().default(false),
+
 });

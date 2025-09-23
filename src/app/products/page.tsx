@@ -4,7 +4,6 @@ import OrdersList from "@/components/customer-page/orders/ordersList";
 import { authCheck } from "@/features/auths/db/auths";
 import { getRecommendedProducts } from "@/features/recommended-products/recommended";
 import { db } from "@/lib/db";
-import { ShoppingBag } from "lucide-react";
 // import Image from "next/image";
 import ProductCarousel from "@/features/products/components/ProductCarousel";
 
@@ -85,112 +84,10 @@ export default async function OrdersPage() {
     <div className="flex flex-col min-h-screen">
       <section className="px-4 py-1 md:container md:mx-auto md:max-w-7xl">
         {/* Header */}
-        <div className="flex items-center gap-2 mt-2 md:mt-4">
-          <ShoppingBag className="w-7 h-7 md:h-10 md:w-10 text-green-600" />
-          <h1 className="text-xl md:text-3xl font-extrabold bg-gradient-to-r from-green-500 to-green-700 bg-clip-text text-transparent">
-            คลังซื้อของฉัน
-          </h1>
-        </div>
-        <div>
-          <div className="p-1">
-            <div className="flex justify-center md:justify-around gap-8 md:gap-12 my-2 md:my-10">
-              {/* บ้าน */}
-              <div className="flex flex-col items-center text-green-600 hover:scale-110 transition-transform">
-                <div className="flex items-center justify-center w-10 h-10 md:w-14 md:h-14 rounded-full border border-green-200 bg-white shadow-sm hover:shadow-md transition-all">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="w-5 h-5 md:w-7 md:h-7"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M3 9.75L12 4l9 5.75M4.5 10.5v8.25a1.5 1.5 0 001.5 1.5h4.5v-6h3v6H18a1.5 1.5 0 001.5-1.5V10.5"
-                    />
-                  </svg>
-                </div>
-                <span className="text-xs md:text-base font-medium mt-1">
-                  สะดวก
-                </span>
-              </div>
 
-              {/* สายฟ้า */}
-              <div className="flex flex-col items-center text-yellow-500 hover:scale-110 transition-transform">
-                <div className="flex items-center justify-center w-10 h-10 md:w-14 md:h-14 rounded-full border border-yellow-200 bg-white shadow-sm hover:shadow-md transition-all">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="w-5 h-5 md:w-7 md:h-7"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M13 10V3L4 14h7v7l9-11h-7z"
-                    />
-                  </svg>
-                </div>
-                <span className="text-xs md:text-base font-medium mt-1">
-                  รวดเร็ว
-                </span>
-              </div>
-
-              {/* เหรียญ $ */}
-              <div className="flex flex-col items-center text-fuchsia-600 hover:scale-110 transition-transform">
-                <div className="flex items-center justify-center w-10 h-10 md:w-14 md:h-14 rounded-full border border-fuchsia-200 bg-white shadow-sm hover:shadow-md transition-all">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="w-5 h-5 md:w-7 md:h-7"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <circle cx="12" cy="12" r="9" strokeWidth="2" />
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M12 8v8m0-8c-1.5 0-2.5.75-2.5 2s1 2 2.5 2 2.5.75 2.5 2-1 2-2.5 2"
-                    />
-                  </svg>
-                </div>
-                <span className="text-xs md:text-base font-medium mt-1">
-                  คุ้มค่า
-                </span>
-              </div>
-
-              {/* ตรงปก */}
-              <div className="flex flex-col items-center text-blue-500 hover:scale-110 transition-transform">
-                <div className="flex items-center justify-center w-10 h-10 md:w-14 md:h-14 rounded-full border border-blue-200 bg-white shadow-sm hover:shadow-md transition-all">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="w-5 h-5 md:w-7 md:h-7"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M5 13l4 4L19 7"
-                    />
-                    <circle cx="12" cy="12" r="9" strokeWidth="2" />
-                  </svg>
-                </div>
-                <span className="text-xs md:text-base font-medium mt-1">
-                  ตรงปก
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <ProductCarousel images={products.map((item) => item.imageUrl)} />
+        <main className="mt-4">
+          <ProductCarousel images={products.map((item) => item.imageUrl)} />
+        </main>
 
         {/* Orders */}
         <div className="mt-1">

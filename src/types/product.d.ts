@@ -9,4 +9,11 @@ export interface ProductType extends Product {
   mainImageIndex?: number;
   images: ProductImage[];
   cod: boolean;
+  // weights?: ProductWeight[];
+  // ✅ เพิ่มตรงนี้
+  weights: {
+    id: string;
+    weight: number; // เช่น 0.5, 1, 5 (kg)
+    price: number;
+  }[];
 }

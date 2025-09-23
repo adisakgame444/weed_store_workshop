@@ -53,10 +53,10 @@ const FeatureProducts = async () => {
         </div>
       </div>
 
-      <div className="marquee-container flex items-center gap-2">
+      <div className="marquee-container flex items-center gap-0.5">
         {/* กล่องประกาศ */}
-        <div className="flex items-center gap-2 rounded-[5px] bg-yellow-100 text-yellow-900 px-3 py-1 shadow-sm w-max">
-          <Megaphone size={16} className="text-yellow-700" />
+        <div className="flex items-center gap-1 rounded-[5px] bg-yellow-200 text-red-500 px-3 py-1 shadow-sm w-max">
+          <Megaphone size={16} className="text-black" />
           <span className="text-xs md:text-sm font-medium">ประกาศ</span>
         </div>
 

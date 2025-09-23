@@ -1,9 +1,14 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { Cannabis, Info, ShoppingBag } from "lucide-react";
+import {
+  Cannabis,
+  Gift,
+  ShieldCheck,
+  Sparkles,
+  Store,
+  Zap,
+} from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 
@@ -26,11 +31,12 @@ export const Hero = () => {
         <Swiper
           modules={[Autoplay]}
           autoplay={{
-            delay: 3000,
+            delay: 4995,
             disableOnInteraction: false,
             reverseDirection: true,
           }}
           loop
+          speed={800}
         >
           {heroImages.map((src, index) => (
             <SwiperSlide key={index}>
@@ -67,58 +73,77 @@ export const Hero = () => {
               <p className="text-sm font-medium md:text-lg text-white/75">
                 มีบริการครบ
               </p>
-              <p className="text-sm font-medium md:text-sx text-white/75">
-                💚 พร้อมระบบฝากขายสินค้าของท่านอย่างมืออาชีพ 💚
+              <p className="flex items-center justify-center gap-2 text-sm md:text-base font-medium text-white">
+                <Sparkles className="w-4 h-4 text-green-500 animate-pulse" />
+                <span>พร้อมระบบฝากขายสินค้าของท่านอย่างมืออาชีพ</span>
+                <Sparkles className="w-4 h-4 text-green-500 animate-pulse" />
               </p>
-            </div>
 
-            <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                className="group flex items-center justify-center gap-2 px-6 py-3 bg-green-600 text-white text-base font-medium rounded-full shadow-lg hover:bg-green-700 transition"
-                asChild
-              >
-                <Link href="/">
-                  <ShoppingBag
-                    size={20}
-                    className="group-hover:scale-110 transition-transform"
-                  />
-                  ช็อปเลย
-                </Link>
-              </Button>
+              {/* <div className="flex items-center justify-center gap-0.5 md:gap-6 mt-6 text-center flex-wrap"> */}
+              <div className="flex items-center justify-center gap-0.5 mt-6 text-center flex-wrap gap-3-custom">
+                {/* Box 1 */}
+                <div className="flex flex-col items-center space-y-1 w-20 md:w-28">
+                  <div className="w-6 h-6 md:w-10 md:h-10 flex items-center justify-center rounded-full bg-white shadow-md border border-red-500">
+                    <ShieldCheck className="w-3 h-3 md:w-6 md:h-6 text-green-500" />
+                  </div>
+                  <h3 className="text-[10px] md:text-xs font-bold text-white">
+                    ปลอดภัยหายห่วง
+                  </h3>
+                  <p className="text-[7px] md:text-[11px] text-white/70">
+                    ไว้วางใจกว่า 7 ปี
+                  </p>
+                </div>
 
-              <Button
-                variant="outline"
-                className="group flex items-center justify-center gap-2 px-6 py-3 border border-green-600 text-green-700 hover:bg-green-50 rounded-full transition"
-                asChild
-              >
-                <Link href="/contact">
-                  <Info
-                    size={18}
-                    className="group-hover:scale-110 transition-transform"
-                  />
-                  เกี่ยวกับเรา
-                </Link>
-              </Button>
+                {/* Box 2 */}
+                <div className="flex flex-col items-center space-y-1 w-20 md:w-28">
+                  <div className="w-6 h-6 md:w-10 md:h-10 flex items-center justify-center rounded-full bg-white shadow-md border border-red-500">
+                    <Zap className="w-3 h-3 md:w-6 md:h-6 text-yellow-500" />
+                  </div>
+                  <h3 className="text-[10px] md:text-xs font-bold text-white">
+                    รวดเร็วไม่กี่คลิก
+                  </h3>
+                  <p className="text-[7px] md:text-[11px] text-white/70">
+                    ได้รับสินค้าทันที
+                  </p>
+                </div>
+
+                {/* Box 3 */}
+                <div className="flex flex-col items-center space-y-1 w-20 md:w-28">
+                  <div className="w-6 h-6 md:w-10 md:h-10 flex items-center justify-center rounded-full bg-white shadow-md border border-red-500">
+                    <Gift className="w-3 h-3 md:w-6 md:h-6 text-pink-500" />
+                  </div>
+                  <h3 className="text-[10px] md:text-xs font-bold text-white">
+                    ประหยัดคุ้มค่า
+                  </h3>
+                  <p className="text-[7px] md:text-[11px] text-white/70">
+                    ส่วนลดพิเศษเพื่อคุณ
+                  </p>
+                </div>
+
+                {/* Box 4 */}
+                <div className="flex flex-col items-center space-y-1 w-20 md:w-28">
+                  <div className="w-6 h-6 md:w-10 md:h-10 flex items-center justify-center rounded-full bg-white shadow-md border border-red-500">
+                    <Store className="w-3 h-3 md:w-6 md:h-6 text-orange-500" />
+                  </div>
+                  <h3 className="text-[10px] md:text-xs font-bold text-white">
+                    สะดวกสบาย
+                  </h3>
+                  <p className="text-[7px] md:text-[11px] text-white/70">
+                    ไม่ต้องเดินทาง
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
 
           {/* Right Content */}
           <div className="block relative">
             <div className="relative w-full h-[250px] sm:h-[300px] md:h-[400px] lg:h-[500px] overflow-hidden rounded-xl shadow-md">
-              {/* <div className="absolute top-1 right-1 flex items-center gap-1 bg-blue-600/90 text-white text-xs px-2 py-1.5 rounded-full shadow-xl z-10 backdrop-blur-sm">
-                <ShieldCheck className="w-4 h-4 text-white animate-pulse" />
-                <span className="font-medium">รับประกันเต็มระบบ</span>
-              </div>
-
-              <div className="absolute bottom-1 left-1 flex items-center gap-1 bg-blue-600/90 text-white text-xs px-2 py-1.5 rounded-full shadow-xl z-10 backdrop-blur-sm">
-                <Percent className="w-4 h-4 text-white animate-bounce" />
-                <span className="font-medium">ลดสูงสุด 50%</span>
-              </div> */}
-
               <Swiper
                 modules={[Autoplay]}
-                autoplay={{ delay: 3500, disableOnInteraction: false }}
+                autoplay={{ delay: 5000, disableOnInteraction: false }}
                 loop
+                speed={800}
                 className="w-full h-full"
               >
                 {heroImage.map((src, i) => (
